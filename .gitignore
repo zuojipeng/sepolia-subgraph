@@ -1,0 +1,29 @@
+# 环境变量（含 The Graph Deploy Key、IPFS 密钥等）
+.env
+.env.local
+
+# Graph 构建/生成产物（无需上传，可重新构建）
+generated/
+build/
+src/types/
+subgraph.yaml.backup
+
+# Node 依赖
+node_modules/
+package-lock.json
+yarn.lock
+
+# 系统/编辑器文件
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 日志/临时文件
+*.log
+tmp/
+
+# 敏感文件（若手动记录 Deploy Key）
+deploy-key.txt
+graph-secret.json

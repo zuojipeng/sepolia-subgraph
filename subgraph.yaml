@@ -1,0 +1,25 @@
+specVersion: 0.0.4
+schema:
+  file: ./schema.graphql # 数据模型定义
+dataSources:
+  - kind: ethereum/contract
+    name: ZeroTransfer # 数据源名称
+    network: sepolia # 目标网络
+    source:
+      address: "0xdc8f04D0BaAFC201C84A8ab3d4488BD35C820f22" # 替换为项目1部署后的合约地址
+      startBlock: 9662949 # 替换为合约部署时的区块号（部署后终端会输出）
+      abi: ZeroTransfer # ABI名称（与abis文件夹下一致）
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - TransferWithData # 要索引的实体
+      abis:
+        - name: ZeroTransfer
+          file: ./abis/ZeroTransfer.json # ABI文件路径
+      eventHandlers:
+        # 监听合约的TransferWithData事件，触发处理函数
+        - event: TransferWithData(indexed address,indexed address,bytes,uint256)
+          handler: handleTransferWithData
+      file: ./src/mapping.ts # 事件处理逻辑

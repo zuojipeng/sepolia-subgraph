@@ -1,0 +1,9 @@
+# 交易数据实体（与合约事件字段对应）
+type TransferWithData @entity(immutable: true) {  # 关键：添加(immutable: true)
+  id: ID!               # 唯一标识：交易哈希+日志索引
+  from: Bytes!          # 转账发起地址
+  to: Bytes!            # 接收地址（Zero Address）
+  encryptedData: String!# 加密数据（转为Hex字符串存储）
+  timestamp: BigInt!    # 交易时间戳
+  txHash: Bytes!        # 交易哈希（用于前端查询过滤）
+}
